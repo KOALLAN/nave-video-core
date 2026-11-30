@@ -8715,6 +8715,12 @@ async function main() {
 
 	session.remoteInterfaceAPI = async function (e) {
 		// iFRAME api support
+		// Estúdios Nave: only the page that embeds this frame may control it. Other frames on that
+		// page (e.g. third-party sites placed in a scene) can reach us via parent.frames[i] and must
+		// not be able to run "eval" or other commands here.
+		if (e.source !== window.parent) {
+			return;
+		}
 		if (!e.data || typeof e.data !== "object") {
 			warnlog(e);
 			return;
